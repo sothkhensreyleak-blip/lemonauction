@@ -11,7 +11,8 @@
 
     <properties>
         <java.version>25</java.version>
-        <paper.version>26.2-R0.1-SNAPSHOT</paper.version>
+        <!-- Paper 26.2.x build version (or use 26.3.build.258-stable if 26.2 build number differs) -->
+        <paper.version>26.2.build.1265-stable</paper.version>
         <mc.tag>26.2.1</mc.tag>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
