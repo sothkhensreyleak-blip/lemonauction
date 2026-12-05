@@ -8,9 +8,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-plugin:
+  build-26:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -22,8 +21,20 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Build JAR for Minecraft 26.2.1 (Paper 26.2)
+      - name: Build JAR for MC 26.2.1
         run: mvn -B clean package
+
+      - name: Upload MC 26 JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: LemonAuction-MC-26.2.1
+          path: "**/target/LemonAuction-*.jar"
+
+  build-1-21-11:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup JDK 21
         uses: actions/setup-java@v4
@@ -32,11 +43,11 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build JAR for Minecraft 1.21.11
+      - name: Build JAR for MC 1.21.11
         run: mvn -B clean package -Pmc-1.21.11
 
-      - name: Upload JAR artifacts
+      - name: Upload MC 1.21.11 JAR
         uses: actions/upload-artifact@v4
         with:
-          name: LemonAuction-JARs
+          name: LemonAuction-MC-1.21.11
           path: "**/target/LemonAuction-*.jar"
