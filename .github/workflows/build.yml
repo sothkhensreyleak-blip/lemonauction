@@ -15,17 +15,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup JDK 25 (Minecraft 26.2.1)
+      - name: Setup JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
           cache: maven
 
-      - name: Build JAR for Minecraft 26.2.1
+      - name: Build JAR for Minecraft 26.2.1 (Paper 26.2)
         run: mvn -B clean package
 
-      - name: Setup JDK 21 (Minecraft 1.21.11)
+      - name: Setup JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -39,4 +39,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LemonAuction-JARs
-          path: target/*.jar
+          path: "**/target/LemonAuction-*.jar"
