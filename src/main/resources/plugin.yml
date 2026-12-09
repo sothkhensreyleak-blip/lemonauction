@@ -1,0 +1,24 @@
+name: LemonClearLag
+version: 1.3.4
+main: com.lemonmc.clearlag.LemonClearLag
+api-version: '21.11'
+folia-supported: false
+author: qeiwt
+description: Lemon Clear Lag 1.21.11 - 3 minute smooth clear lag, ping, MSPT, and TPS optimizer in small caps.
+
+commands:
+  lemonclearlag:
+    description: Manage LemonClearLag settings, status, and manual clears.
+    aliases: [lcl, clearlag]
+    usage: /<command> [status|clear|items|redstone|reload]
+    permission: lemonclearlag.admin
+  lclearlag:
+    description: Quick clear lag command.
+    aliases: [lclag]
+    usage: /<command> [status|clear|items|redstone|reload]
+    permission: lemonclearlag.admin
+
+permissions:
+  lemonclearlag.admin:
+    description: Allows access to LemonClearLag commands.
+    default: op
